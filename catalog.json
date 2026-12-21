@@ -1,0 +1,115 @@
+{
+  "fetched": "2026-12-21",
+  "repos": {
+    "algorithms-and-data-structures": {
+      "description": "Programs From My University Course written in C++: linked lists, binary search trees and sorting algorithms.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/algorithms-and-data-structures",
+      "visibility": "private"
+    },
+    "computer-science-fundamentals": {
+      "description": "Programs From My University Course written in C++: number sequences, number systems, sorting, simple cryptography and file input.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/computer-science-fundamentals",
+      "visibility": "private"
+    },
+    "cpp-parallel-computing": {
+      "description": "This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/cpp-parallel-computing",
+      "visibility": "private"
+    },
+    "data-analysis-with-R": {
+      "description": "Programs From My University Course written in R Markdown: R basics, data import, dplyr, ggplot2 and tidymodels regression projects.",
+      "language": "",
+      "release": null,
+      "url": "https://github.com/PawelS12/data-analysis-with-R",
+      "visibility": "private"
+    },
+    "dev-workflow": {
+      "description": "Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions.",
+      "language": "Python",
+      "release": {
+        "date": "2026-12-20",
+        "stats": "_2 pull requests · 3 commits · 1 day (2026-12-20)_",
+        "url": "https://github.com/PawelS12/dev-workflow/releases/tag/v1.0.0",
+        "version": "1.0.0"
+      },
+      "url": "https://github.com/PawelS12/dev-workflow",
+      "visibility": "public"
+    },
+    "diabetic-retinopathy-ai": {
+      "description": "Diabetic Retinopathy Classification using EfficientNet-B2",
+      "language": "Python",
+      "release": null,
+      "url": "https://github.com/PawelS12/diabetic-retinopathy-ai",
+      "visibility": "public"
+    },
+    "embedded-systems-fundamentals": {
+      "description": "Programs From My University Course written for Arduino (C++): seven lab exercises.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/embedded-systems-fundamentals",
+      "visibility": "private"
+    },
+    "finite-element-method": {
+      "description": "This project implements the Finite Element Method (FEM) for simulating steady-state heat transfer processes. The program is written in C++ and is designed to read input data from files (including node coordinates and technical simulation parameters). The program computes matrices and vectors required for FEM-based heat transfer analysis.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/finite-element-method",
+      "visibility": "private"
+    },
+    "library-manager": {
+      "description": "The Library Management System is a C++ application integrated with SQLite, designed to help manage a library of books. The system allows users to add, borrow, and return books, as well as remove them when no longer needed. It provides features to manage library data with various sorting and counting features.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/library-manager",
+      "visibility": "private"
+    },
+    "media-masters-website": {
+      "description": "This is the official website for Media Masters, a social media marketing agency. The project aims to create a dynamic, responsive platform that effectively showcases the agency's services, achievements, and expertise. The website is designed with future deployment in mind and will evolve to meet the growing needs of the agency.",
+      "language": "TypeScript",
+      "release": null,
+      "url": "https://github.com/PawelS12/media-masters-website",
+      "visibility": "private"
+    },
+    "object-oriented-programming": {
+      "description": "Programs From My University Course written in C++: lab exercises in object-oriented programming.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/object-oriented-programming",
+      "visibility": "private"
+    },
+    "parallel-programming": {
+      "description": "Programs From My University Course written in C (pthreads, OpenMP, MPI) and Java.",
+      "language": "C",
+      "release": null,
+      "url": "https://github.com/PawelS12/parallel-programming",
+      "visibility": "private"
+    },
+    "shelter-manager": {
+      "description": "The Shelter Manager is a Java application to manage animal shelters. It provides both a JavaFX GUI for users to interact with the system and a Spring Boot API to allow external access to the same shelter data. The system allows users to manage shelters, animals, and ratings either through the graphical interface or via a RESTful API.",
+      "language": "Java",
+      "release": null,
+      "url": "https://github.com/PawelS12/shelter-manager",
+      "visibility": "private"
+    },
+    "smart-home-simulator": {
+      "description": "This project implements a Smart Home Simulator, written in C++, that models the interaction between sensors and actuators in a home environment. The program simulates environmental parameters such as temperature, humidity, light, motion, doors, windows, and pollution levels. ",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/smart-home-simulator",
+      "visibility": "private"
+    },
+    "software-engineering": {
+      "description": "Programs From My University Course written in C++: design patterns, a radiator control program, sequence diagrams and Git exercises.",
+      "language": "C++",
+      "release": null,
+      "url": "https://github.com/PawelS12/software-engineering",
+      "visibility": "private"
+    }
+  }
+}
