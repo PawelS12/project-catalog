@@ -1,17 +1,33 @@
 # Architecture
 
-<!-- How project-catalog is built: its components, how data flows between them and where the important decisions are recorded (docs/adr/). Mermaid diagrams render on GitHub. -->
+The catalog is a README generated from a hand-edited list and data fetched from GitHub. Generation is split from fetching, so CI can check the result without access to the private repositories.
 
 ## Components
 
 ```mermaid
 flowchart LR
-    input["input"] --> core["core"] --> output["output"]
+    toml["catalog.toml<br/>(by hand: category, status, page)"] --> render
+    gh["GitHub API<br/>(gh of the owner)"] -->|update| json["catalog.json<br/>(description, visibility,<br/>language, latest release)"]
+    json --> render["tools/catalog.py render"]
+    render --> readme["README.md<br/>(tables between markers)"]
+    render --> pages["projects/&lt;repo&gt;.md<br/>(summary + About by hand)"]
+    render -.->|check: same result?| ci["CI"]
 ```
+
+- **`update`** reads `catalog.toml`, asks GitHub through the owner's logged-in `gh` for each repository and its latest Release, saves the answers in `catalog.json` and renders. It also lists the owner's repositories that `catalog.toml` neither lists nor ignores.
+- **`render`** builds the files from `catalog.toml` and `catalog.json` only. It replaces the text between `<!-- catalog:start -->` and `<!-- catalog:end -->` and keeps everything else, so the introduction of the README and the About sections of the pages are written by hand. A page that does not exist yet is created with an About placeholder.
+- **`check`** renders in memory and fails when a file differs, so a `catalog.toml` change without a render, or a hand edit inside a generated block, fails CI. It needs no network: the `GITHUB_TOKEN` of CI cannot read private repositories.
+- **Versions** come from the latest GitHub Release; the statistics line of a page is the first `_N pull requests · ..._` line of the release notes that dev-workflow writes.
 
 ## Repository layout
 
 ```
 project-catalog/
-└── ...
+├── catalog.toml          the repositories, by hand
+├── catalog.json          data fetched by update (generated)
+├── README.md             introduction by hand, tables generated
+├── projects/             one page per project with page = true
+├── tools/catalog.py      update, render, check (Python standard library)
+├── tests/                unit tests
+└── docs/                 architecture and ADRs
 ```

@@ -15,7 +15,5 @@ jobs:
     uses: PawelS12/dev-workflow/.github/workflows/build-test.yml@v1
     with:
       os: '["ubuntu-latest"]'
-      # TODO: the commands of this project (bash); an empty command is skipped.
-      setup-command: ""
-      build-command: ""
-      test-command: ""
+      # Python 3 of the runner; the generator and its tests need only the standard library.
+      test-command: python3 -m unittest discover -s tests && python3 tools/catalog.py check

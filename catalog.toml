@@ -1,0 +1,13 @@
+# The repositories in the catalog, edited by hand. `python tools/catalog.py update` fetches their
+# description, visibility, language and latest release from GitHub and renders README.md and projects/.
+#
+# [[repo]]
+# name = "dev-workflow"        # repository of the owner
+# category = "Tools"           # one of the categories below; the order here is the order in README.md
+# status = "active"            # active or finished, set by hand
+# page = true                  # optional: a page projects/<name>.md with a hand-written About section
+# language = "R"               # optional: overrides the language GitHub detects
+
+owner = "PawelS12"
+categories = ["Tools", "Projects", "Engineering & research", "University projects and coursework"]
+ignore = ["project-catalog"]   # repositories of the owner that are not listed
