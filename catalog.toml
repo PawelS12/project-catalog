@@ -11,3 +11,89 @@
 owner = "PawelS12"
 categories = ["Tools", "Projects", "Engineering & research", "University projects and coursework"]
 ignore = ["project-catalog"]   # repositories of the owner that are not listed
+
+# Tools
+[[repo]]
+name = "dev-workflow"
+category = "Tools"
+status = "active"
+page = true
+
+# Projects
+[[repo]]
+name = "smart-home-simulator"
+category = "Projects"
+status = "active"
+page = true
+
+[[repo]]
+name = "library-manager"
+category = "Projects"
+status = "finished"
+page = true
+
+[[repo]]
+name = "finite-element-method"
+category = "Projects"
+status = "active"
+page = true
+
+# Engineering & research
+[[repo]]
+name = "cpp-parallel-computing"
+category = "Engineering & research"
+status = "finished"
+page = true
+
+[[repo]]
+name = "diabetic-retinopathy-ai"
+category = "Engineering & research"
+status = "finished"
+page = true
+
+# University projects and coursework
+[[repo]]
+name = "shelter-manager"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "media-masters-website"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "computer-science-fundamentals"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "object-oriented-programming"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "algorithms-and-data-structures"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "software-engineering"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "embedded-systems-fundamentals"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "parallel-programming"
+category = "University projects and coursework"
+status = "finished"
+
+[[repo]]
+name = "data-analysis-with-R"
+category = "University projects and coursework"
+status = "finished"
+language = "R"
