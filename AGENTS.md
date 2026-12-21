@@ -11,10 +11,11 @@ Follow @.dev-workflow/workflow.md (branches, commits, changelog fragments, relea
 
 ## Build and test
 
-There is no build step. Tests (Python standard library, 3.11+):
+There is no build step. Tests (Python standard library, 3.11+) and the check CI runs:
 
 ```bash
 python -m unittest discover -s tests
+python tools/catalog.py check
 ```
 
 ## This project
@@ -23,4 +24,5 @@ A public catalog of the owner's GitHub repositories, grouped by category, with v
 
 - `catalog.toml` is edited by hand: repository, category, status (`active` / `finished`, set by the owner) and whether it has a page in `projects/`.
 - `tools/catalog.py` fills the generated blocks of `README.md` and `projects/*.md` from GitHub through the owner's logged-in `gh`; text outside the generated blocks is written by hand. It never stores a token.
+- After editing `catalog.toml` run `python tools/catalog.py update` (or `render` to skip GitHub) and commit `catalog.json`, `README.md` and `projects/` with it; never edit the generated blocks by hand.
 - Updating the catalog content (a new version, a new repository) is a `docs:` change and leads to no release; only changes to the generator or the format are `feat` or `fix`.
