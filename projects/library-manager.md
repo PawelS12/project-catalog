@@ -15,4 +15,4 @@
 
 ## About
 
-<!-- A few sentences about the project: what it does, how it is built, what comes next. -->
+A C++ application with an SQLite database for running a small library: adding, borrowing, returning and removing books, searching by title, author or genre, sorting, and statistics exported to CSV and TXT. The domain classes (books, borrowed books, genres) are separate from the database access and the menu, with a dedicated exception type for database errors.
