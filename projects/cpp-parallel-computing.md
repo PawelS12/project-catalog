@@ -15,4 +15,4 @@
 
 ## About
 
-<!-- A few sentences about the project: what it does, how it is built, what comes next. -->
+Examples for my engineering thesis on parallel and concurrent programming in modern C++ (C++17 and C++20). They compare thread management (`std::jthread`, `std::async`), synchronization (mutexes, atomics, condition variables, semaphores), parallel execution policies, OpenMP and the Boost.Asio thread pool on classic problems: producers and consumers, readers and writers, numerical integration, and matrix-vector multiplication with different loop decompositions, with attention to performance and scalability.

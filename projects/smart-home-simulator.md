@@ -15,4 +15,4 @@
 
 ## About
 
-<!-- A few sentences about the project: what it does, how it is built, what comes next. -->
+A C++ simulation of a smart home. Each room has its own environment (temperature, humidity, light, motion, doors, windows, pollution), sensors that observe it, and actuators such as heaters, lights, door locks, window motors, air purifiers, alarms and air conditioners that react to the sensors. The design is observer-based: a change in the environment propagates through the sensors to the actuators, and a logger records the state of every device. It builds with CMake. Next: it is the first project to adopt dev-workflow.

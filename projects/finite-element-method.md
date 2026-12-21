@@ -15,4 +15,4 @@
 
 ## About
 
-<!-- A few sentences about the project: what it does, how it is built, what comes next. -->
+A C++ implementation of the finite element method for steady-state heat transfer. It reads the grid (nodes, elements, boundary conditions) and the simulation parameters from text files, builds the Jacobians and the conductivity (H), boundary (Hbc), capacity (C) and load (P) matrices with Gauss quadrature, solves the system with Gaussian elimination and writes the matrices and temperatures to text files. It started as a university project and will be developed further.

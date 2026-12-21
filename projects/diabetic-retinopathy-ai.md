@@ -15,4 +15,4 @@
 
 ## About
 
-<!-- A few sentences about the project: what it does, how it is built, what comes next. -->
+A Python model that classifies retinal fundus images into the five stages of diabetic retinopathy, from none to proliferative. It fine-tunes EfficientNet-B2 (260×260 input) in PyTorch on the Kaggle Diabetic Retinopathy Resized dataset, with class weighting, data augmentation and mixed-precision training, and explains its predictions with Grad-CAM. A Tkinter desktop app runs the model; training curves, per-class metrics and the confusion matrix are kept in the repository. A joint project: I was one of its co-authors, together with [WinterWollf](https://github.com/WinterWollf).
