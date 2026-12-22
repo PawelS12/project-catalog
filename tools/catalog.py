@@ -213,22 +213,24 @@ def repo_data(snapshot: dict, entry: Entry) -> dict:
         raise CatalogError(f"no GitHub data for '{entry.name}' in {SNAPSHOT_FILE}: run update") from None
 
 
+def table_order(catalog: Catalog) -> list[Entry]:
+    """Active repositories first, then finished ones; within each, by category, then as listed in catalog.toml."""
+    return sorted(catalog.entries, key=lambda entry: (entry.status != "active", catalog.categories.index(entry.category)))
+
+
 def render_readme_block(catalog: Catalog, snapshot: dict) -> str:
     lines: list[str] = []
-    for category in catalog.categories:
-        entries = [entry for entry in catalog.entries if entry.category == category]
-        if not entries:
-            continue
-        lines += [f"## {category}", "",
-                  "| Repository | Description | Version | Language | Visibility | Status |",
-                  "|---|---|---|---|---|---|"]
-        for entry in entries:
-            repo = repo_data(snapshot, entry)
-            name = f"[{entry.name}]({repo['url']})"
-            if entry.page:
-                name += f" · [details]({PAGES_DIR}/{entry.name}.md)"
-            lines.append(f"| {name} | {cell(repo['description'])} | {version_cell(repo['release'])} | "
-                         f"{cell(entry.language or repo['language'])} | {repo['visibility']} | {entry.status} |")
+    for entry in table_order(catalog):
+        if not lines:
+            lines = ["| Repository | Category | Description | Version | Language | Visibility | Status |",
+                     "|---|---|---|---|---|---|---|"]
+        repo = repo_data(snapshot, entry)
+        name = f"[{entry.name}]({repo['url']})"
+        if entry.page:
+            name += f" · [details]({PAGES_DIR}/{entry.name}.md)"
+        lines.append(f"| {name} | {cell(entry.category)} | {cell(repo['description'])} | {version_cell(repo['release'])} | "
+                     f"{cell(entry.language or repo['language'])} | {repo['visibility']} | {entry.status} |")
+    if lines:
         lines.append("")
     if not lines:
         lines = ["_No repositories yet._", ""]

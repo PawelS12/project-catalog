@@ -165,19 +165,20 @@ class RenderTest(unittest.TestCase):
 
     def test_readme_block(self):
         self.assertEqual(catalog.render_readme_block(self.catalog, self.snapshot), textwrap.dedent("""\
-            ## Tools
-
-            | Repository | Description | Version | Language | Visibility | Status |
-            |---|---|---|---|---|---|
-            | [tool](https://github.com/someone/tool) · [details](projects/tool.md) | Shared \\| tooling | [1.2.0](https://github.com/someone/tool/releases/tag/v1.2.0) | Python | public | active |
-
-            ## Projects
-
-            | Repository | Description | Version | Language | Visibility | Status |
-            |---|---|---|---|---|---|
-            | [app](https://github.com/someone/app) | — | — | R | private | finished |
+            | Repository | Category | Description | Version | Language | Visibility | Status |
+            |---|---|---|---|---|---|---|
+            | [tool](https://github.com/someone/tool) · [details](projects/tool.md) | Tools | Shared \\| tooling | [1.2.0](https://github.com/someone/tool/releases/tag/v1.2.0) | Python | public | active |
+            | [app](https://github.com/someone/app) | Projects | — | — | R | private | finished |
 
             _Data from GitHub, 2026-12-21. Private repositories are listed too; their links work only for the owner._"""))
+
+    def test_table_order(self):
+        entries = [catalog.Entry(name, category, status, False) for name, category, status in (
+            ("course", "Coursework", "finished"), ("old-tool", "Tools", "finished"), ("app", "Projects", "active"),
+            ("tool", "Tools", "active"), ("old-app", "Projects", "finished"), ("new-course", "Coursework", "active"))]
+        order = catalog.table_order(catalog.Catalog("someone", ["Tools", "Projects", "Coursework"], entries, []))
+        self.assertEqual([entry.name for entry in order],
+                         ["tool", "app", "new-course", "old-tool", "old-app", "course"])
 
     def test_page_block(self):
         tool = self.catalog.entries[0]
@@ -234,7 +235,7 @@ class CommandTest(unittest.TestCase):
         self.assertIn("Warning: 'extra' is on GitHub but not in catalog.toml", out)
         self.assertIn("Note: projects/tool.md has no About text yet", out)
         readme = (self.root / "README.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# Catalog\n\nIntro written by hand.\n\n<!-- catalog:start -->\n## Tools\n"))
+        self.assertTrue(readme.startswith("# Catalog\n\nIntro written by hand.\n\n<!-- catalog:start -->\n| Repository | Category |"))
         self.assertTrue(readme.endswith("<!-- catalog:end -->\n\n## How it works\n\nAlso by hand.\n"))
         page = (self.root / "projects" / "tool.md").read_text(encoding="utf-8")
         self.assertIn("## About\n\n" + catalog.ABOUT_PLACEHOLDER, page)

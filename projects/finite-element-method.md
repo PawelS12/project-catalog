@@ -4,8 +4,8 @@
 | | |
 |---|---|
 | Repository | [PawelS12/finite-element-method](https://github.com/PawelS12/finite-element-method) (private) |
-| Description | This project implements the Finite Element Method (FEM) for simulating steady-state heat transfer processes. The program is written in C++ and is designed to read input data from files (including node coordinates and technical simulation parameters). The program computes matrices and vectors required for FEM-based heat transfer analysis. |
-| Category | Projects |
+| Description | Finite element method in C++ for steady-state heat transfer: reads the grid and parameters from files, builds the FEM matrices and solves for temperatures. |
+| Category | Engineering & research |
 | Status | active |
 | Language | C++ |
 | Version | no release yet |

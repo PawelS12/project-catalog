@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Repository | [PawelS12/library-manager](https://github.com/PawelS12/library-manager) (private) |
-| Description | The Library Management System is a C++ application integrated with SQLite, designed to help manage a library of books. The system allows users to add, borrow, and return books, as well as remove them when no longer needed. It provides features to manage library data with various sorting and counting features. |
+| Description | Library management in C++ with SQLite: add, borrow, return and search books, with sorting and statistics exported to CSV. |
 | Category | Projects |
 | Status | finished |
 | Language | C++ |
