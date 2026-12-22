@@ -1,6 +1,6 @@
 # Project catalog
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md)
 
 Catalog of my GitHub repositories, grouped by category, with their current versions.
 
