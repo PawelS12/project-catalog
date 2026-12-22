@@ -9,7 +9,7 @@ Catalog of my GitHub repositories, grouped by category, with their current versi
 
 | Repository | Description | Version | Language | Visibility | Status |
 |---|---|---|---|---|---|
-| [dev-workflow](https://github.com/PawelS12/dev-workflow) · [details](projects/dev-workflow.md) | Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions. | [1.0.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.0.0) | Python | public | active |
+| [dev-workflow](https://github.com/PawelS12/dev-workflow) · [details](projects/dev-workflow.md) | Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions. | [1.1.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.1.0) | Python | public | active |
 
 ## Projects
 
@@ -40,7 +40,7 @@ Catalog of my GitHub repositories, grouped by category, with their current versi
 | [parallel-programming](https://github.com/PawelS12/parallel-programming) | Programs From My University Course written in C (pthreads, OpenMP, MPI) and Java. | — | C | private | finished |
 | [data-analysis-with-R](https://github.com/PawelS12/data-analysis-with-R) | Programs From My University Course written in R Markdown: R basics, data import, dplyr, ggplot2 and tidymodels regression projects. | — | R | private | finished |
 
-_Data from GitHub, 2026-12-21. Private repositories are listed too; their links work only for the owner._
+_Data from GitHub, 2026-12-22. Private repositories are listed too; their links work only for the owner._
 <!-- catalog:end -->
 
 ## How it works
