@@ -6,6 +6,20 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+_4 pull requests · 4 commits · 1 day (2026-12-22)_
+
+### Features (feat)
+
+- The catalog is one table instead of one table per category: the repositories I am working on come first, then the finished ones, each group ordered by category, and the category is a column. The coursework category is renamed to "University coursework", and finite-element-method moves to "Engineering & research". ([#11](https://github.com/PawelS12/project-catalog/pull/11), [f064056](https://github.com/PawelS12/project-catalog/commit/f064056e63317caf04c23ad0d5243514a9c665d8))
+- A **Years** column shows how long each repository has been worked on: from the year it was created to "now" for an active one, or to the year of its last commit for a finished one, e.g. `2023–2024`. The project pages show the same. ([#12](https://github.com/PawelS12/project-catalog/pull/12), [ef35360](https://github.com/PawelS12/project-catalog/commit/ef35360b7c638dbd5afc0379bf706928b6f9b142))
+
+### Documentation (docs)
+
+- update dev-workflow to v1.2.0 ([#9](https://github.com/PawelS12/project-catalog/pull/9), [6413ed7](https://github.com/PawelS12/project-catalog/commit/6413ed77429b7a2f8c31b85c2ecefcaf035f0482))
+- update cpp-parallel-computing to v1.0.0 ([#10](https://github.com/PawelS12/project-catalog/pull/10), [7d5446f](https://github.com/PawelS12/project-catalog/commit/7d5446f16792425fe8047f60f513dd2ac944e806))
+
 ## [0.1.1] - 2026-12-22
 
 _2 pull requests · 2 commits · 1 day (2026-12-22)_
