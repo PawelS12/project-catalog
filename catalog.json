@@ -20,7 +20,7 @@
       "language": "C++",
       "release": null,
       "url": "https://github.com/PawelS12/cpp-parallel-computing",
-      "visibility": "private"
+      "visibility": "public"
     },
     "data-analysis-with-R": {
       "description": "Programs From My University Course written in R Markdown: R basics, data import, dplyr, ggplot2 and tidymodels regression projects.",
@@ -34,9 +34,9 @@
       "language": "Python",
       "release": {
         "date": "2026-12-22",
-        "stats": "_3 pull requests · 3 commits · 3 days (2026-12-20 → 2026-12-22)_",
-        "url": "https://github.com/PawelS12/dev-workflow/releases/tag/v1.1.0",
-        "version": "1.1.0"
+        "stats": "_1 pull request · 1 commit · 1 day (2026-12-22)_",
+        "url": "https://github.com/PawelS12/dev-workflow/releases/tag/v1.2.0",
+        "version": "1.2.0"
       },
       "url": "https://github.com/PawelS12/dev-workflow",
       "visibility": "public"

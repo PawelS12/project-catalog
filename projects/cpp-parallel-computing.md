@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| Repository | [PawelS12/cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) (private) |
+| Repository | [PawelS12/cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) (public) |
 | Description | This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks. |
 | Category | Engineering & research |
 | Status | finished |
