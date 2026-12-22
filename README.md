@@ -23,7 +23,7 @@ Catalog of my GitHub repositories, grouped by category, with their current versi
 
 | Repository | Description | Version | Language | Visibility | Status |
 |---|---|---|---|---|---|
-| [cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) · [details](projects/cpp-parallel-computing.md) | This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks. | — | C++ | public | finished |
+| [cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) · [details](projects/cpp-parallel-computing.md) | Engineering thesis: parallel and concurrent programming in modern C++ — threads, semaphores, execution policies, OpenMP and Boost.Asio on classic problems. | [1.0.0](https://github.com/PawelS12/cpp-parallel-computing/releases/tag/v1.0.0) | C++ | public | finished |
 | [diabetic-retinopathy-ai](https://github.com/PawelS12/diabetic-retinopathy-ai) · [details](projects/diabetic-retinopathy-ai.md) | Diabetic Retinopathy Classification using EfficientNet-B2 | — | Python | public | finished |
 
 ## University projects and coursework
