@@ -67,12 +67,12 @@ class FakeGitHub:
 
 def github(owned=("tool", "app", "project-catalog")) -> FakeGitHub:
     return FakeGitHub({
-        "repos/someone/tool": {"description": "Shared | tooling", "visibility": "public", "language": "Python",
+        "repos/someone/tool": {"name": "tool", "description": "Shared | tooling", "visibility": "public", "language": "Python",
                                "html_url": "https://github.com/someone/tool"},
         "repos/someone/tool/releases/latest": {"tag_name": "v1.2.0", "published_at": "2026-12-20T17:49:45Z",
                                                "html_url": "https://github.com/someone/tool/releases/tag/v1.2.0",
                                                "body": RELEASE_BODY},
-        "repos/someone/app": {"description": None, "visibility": "private", "language": None,
+        "repos/someone/app": {"name": "app", "description": None, "visibility": "private", "language": None,
                               "html_url": "https://github.com/someone/app"},
     }, list(owned))
 
@@ -152,7 +152,16 @@ class RenderTest(unittest.TestCase):
         del fake.answers["repos/someone/app"]
         with mock.patch.object(catalog, "gh_api", fake), self.assertRaises(catalog.CatalogError) as context:
             catalog.fetch(self.catalog)
-        self.assertIn("not found on GitHub (renamed or deleted?): app", str(context.exception))
+        self.assertIn("not found on GitHub (deleted?): app", str(context.exception))
+
+    def test_fetch_reports_renamed(self):
+        fake = github()
+        fake.answers["repos/someone/app"] = {**fake.answers["repos/someone/app"], "name": "new-app",
+                                             "html_url": "https://github.com/someone/new-app"}
+        with mock.patch.object(catalog, "gh_api", fake), self.assertRaises(catalog.CatalogError) as context:
+            catalog.fetch(self.catalog)
+        self.assertIn("renamed on GitHub: 'app' is now 'new-app'; change the name in catalog.toml",
+                      str(context.exception))
 
     def test_readme_block(self):
         self.assertEqual(catalog.render_readme_block(self.catalog, self.snapshot), textwrap.dedent("""\
@@ -248,6 +257,14 @@ class CommandTest(unittest.TestCase):
         self.assertIn("My tool.", (self.root / "projects" / "tool.md").read_text(encoding="utf-8"))
         self.assertEqual(self.run_command("check")[0], 0)
         self.assertIn("Up to date.", self.run_command("render")[1])
+
+        # a page left behind, e.g. after a rename, fails the check
+        (self.root / "projects" / "old-name.md").write_text("# old-name\n", encoding="utf-8")
+        self.assertIn("Warning: projects/old-name.md belongs to no repository with page = true",
+                      self.run_command("render")[1])
+        code, _, err = self.run_command("check")
+        self.assertEqual(code, 1)
+        self.assertIn("No repository with page = true for: projects/old-name.md", err)
 
     def test_errors_are_reported(self):
         (self.root / catalog.README_FILE).write_text("# No markers\n", encoding="utf-8")

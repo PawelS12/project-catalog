@@ -162,13 +162,16 @@ def release_info(release: dict | None) -> dict | None:
 
 def fetch(catalog: Catalog) -> tuple[dict, list[str]]:
     """The GitHub data of every listed repository, and the account's repositories that are not listed."""
-    repos, missing = {}, []
+    repos, missing, renamed = {}, [], []
     for entry in catalog.entries:
         text = gh_api(f"repos/{catalog.owner}/{entry.name}")
         if text is None:
             missing.append(entry.name)
             continue
         repo = json.loads(text)
+        if repo.get("name", entry.name) != entry.name:  # GitHub answers for the old name of a renamed repository
+            renamed.append(f"'{entry.name}' is now '{repo['name']}'")
+            continue
         release = gh_api(f"repos/{catalog.owner}/{entry.name}/releases/latest")
         repos[entry.name] = {
             "description": repo.get("description") or "",
@@ -177,8 +180,14 @@ def fetch(catalog: Catalog) -> tuple[dict, list[str]]:
             "url": repo["html_url"],
             "release": release_info(json.loads(release) if release else None),
         }
+    problems = []
     if missing:
-        raise CatalogError("not found on GitHub (renamed or deleted?): " + ", ".join(missing))
+        problems.append("not found on GitHub (deleted?): " + ", ".join(missing))
+    if renamed:
+        problems.append(f"renamed on GitHub: {', '.join(renamed)}; change the name in {CATALOG_FILE} "
+                        f"and rename its page in {PAGES_DIR}/, if it has one")
+    if problems:
+        raise CatalogError("\n".join(problems))
     owned = gh_api("user/repos?affiliation=owner&per_page=100", paginate=True,
                    jq=f'.[] | select(.owner.login == "{catalog.owner}") | .name') or ""
     listed = {entry.name for entry in catalog.entries} | set(catalog.ignore)
@@ -293,6 +302,15 @@ def write_files(root: Path, files: dict[Path, str]) -> list[str]:
     return changed
 
 
+def orphan_pages(root: Path, catalog: Catalog) -> list[str]:
+    """Pages in projects/ that belong to no repository with page = true, e.g. after a rename."""
+    folder = root / PAGES_DIR
+    expected = {f"{entry.name}.md" for entry in catalog.entries if entry.page}
+    if not folder.is_dir():
+        return []
+    return sorted(f"{PAGES_DIR}/{path.name}" for path in folder.glob("*.md") if path.name not in expected)
+
+
 def placeholder_pages(root: Path, files: dict[Path, str]) -> list[str]:
     return [path.relative_to(root).as_posix() for path, text in files.items() if ABOUT_PLACEHOLDER in text]
 
@@ -321,6 +339,8 @@ def finish_render(root: Path, catalog: Catalog, snapshot: dict, unlisted: list[s
     print(f"Updated: {', '.join(changed)}" if changed else "Up to date.")
     for name in unlisted:
         print(f"Warning: '{name}' is on GitHub but not in {CATALOG_FILE}: add it, or list it under 'ignore'")
+    for page in orphan_pages(root, catalog):
+        print(f"Warning: {page} belongs to no repository with page = true: rename or delete it")
     for page in placeholder_pages(root, files):
         print(f"Note: {page} has no About text yet")
     return 0
@@ -331,9 +351,13 @@ def cmd_check(root: Path) -> int:
     files = rendered_files(root, catalog, load_snapshot(root))
     stale = [path.relative_to(root).as_posix() for path, text in files.items()
              if not path.is_file() or read_text(path) != text]
+    orphans = orphan_pages(root, catalog)
     if stale:
         print(f"Out of date: {', '.join(stale)}. Run: python tools/catalog.py render "
               "(or update, to fetch from GitHub first)", file=sys.stderr)
+    if orphans:
+        print(f"No repository with page = true for: {', '.join(orphans)}; rename or delete them", file=sys.stderr)
+    if stale or orphans:
         return 1
     print(f"OK: {len(catalog.entries)} repositories in {len(catalog.categories)} categories.")
     return 0
