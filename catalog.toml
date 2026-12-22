@@ -3,13 +3,15 @@
 #
 # [[repo]]
 # name = "dev-workflow"        # repository of the owner
-# category = "Tools"           # one of the categories below; the order here is the order in README.md
+# category = "Tools"           # one of the categories below
 # status = "active"            # active or finished, set by hand
 # page = true                  # optional: a page projects/<name>.md with a hand-written About section
 # language = "R"               # optional: overrides the language GitHub detects
 
 owner = "PawelS12"
-categories = ["Tools", "Projects", "Engineering & research", "University projects and coursework"]
+# README.md has one table: active repositories first, then finished ones; within each, by the order of
+# the categories here, then by the order of the [[repo]] entries.
+categories = ["Tools", "Projects", "Engineering & research", "University coursework"]
 ignore = ["project-catalog"]   # repositories of the owner that are not listed
 
 # Tools
@@ -32,13 +34,13 @@ category = "Projects"
 status = "finished"
 page = true
 
+# Engineering & research
 [[repo]]
 name = "finite-element-method"
-category = "Projects"
+category = "Engineering & research"
 status = "active"
 page = true
 
-# Engineering & research
 [[repo]]
 name = "cpp-parallel-computing"
 category = "Engineering & research"
@@ -51,49 +53,49 @@ category = "Engineering & research"
 status = "finished"
 page = true
 
-# University projects and coursework
+# University coursework
 [[repo]]
 name = "shelter-manager"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "media-masters-website"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "computer-science-fundamentals"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "object-oriented-programming"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "algorithms-and-data-structures"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "software-engineering"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "embedded-systems-fundamentals"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "parallel-programming"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 
 [[repo]]
 name = "data-analysis-with-R"
-category = "University projects and coursework"
+category = "University coursework"
 status = "finished"
 language = "R"
