@@ -9,8 +9,8 @@
 # language = "R"               # optional: overrides the language GitHub detects
 
 owner = "PawelS12"
-# README.md has one table: active repositories first, then finished ones; within each, by the order of
-# the categories here, then by the order of the [[repo]] entries.
+# README.md has one table: active repositories first, the newest first; then finished ones, the most
+# recently finished first (by the last commit).
 categories = ["Tools", "Projects", "Engineering & research", "University coursework"]
 ignore = ["project-catalog"]   # repositories of the owner that are not listed
 

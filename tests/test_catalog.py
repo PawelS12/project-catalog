@@ -189,12 +189,16 @@ class RenderTest(unittest.TestCase):
             self.assertEqual(catalog.years_cell(entry, repo), expected)
 
     def test_table_order(self):
-        entries = [catalog.Entry(name, category, status, False) for name, category, status in (
-            ("course", "Coursework", "finished"), ("old-tool", "Tools", "finished"), ("app", "Projects", "active"),
-            ("tool", "Tools", "active"), ("old-app", "Projects", "finished"), ("new-course", "Coursework", "active"))]
-        order = catalog.table_order(catalog.Catalog("someone", ["Tools", "Projects", "Coursework"], entries, []))
+        rows = (("tool", "active", "2026-11-30", "2026-12-22"), ("old-app", "finished", "2023-11-09", "2024-02-19"),
+                ("app", "active", "2025-06-01", "2025-10-09"), ("course", "finished", "2025-03-04", "2025-05-27"),
+                ("thesis", "finished", "2025-10-14", "2026-12-22"), ("empty", "finished", "2024-07-06", ""),
+                ("old-course", "finished", "2023-11-09", "2024-02-19"))
+        entries = [catalog.Entry(name, "Tools", status, False) for name, status, _, _ in rows]
+        snapshot = {"repos": {name: {"created": created, "last_commit": last} for name, _, created, last in rows}}
+        order = catalog.table_order(catalog.Catalog("someone", ["Tools"], entries, []), snapshot)
+        # finished: by the last commit (an empty repository by its creation), then by creation, then as listed
         self.assertEqual([entry.name for entry in order],
-                         ["tool", "app", "new-course", "old-tool", "old-app", "course"])
+                         ["tool", "app", "thesis", "course", "empty", "old-app", "old-course"])
 
     def test_page_block(self):
         tool = self.catalog.entries[0]

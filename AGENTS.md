@@ -20,7 +20,7 @@ python tools/catalog.py check
 
 ## This project
 
-A public catalog of the owner's GitHub repositories in one table (active first, then finished; by category within each), with category, visibility, version, language, years and status. Private repositories are listed on purpose (their names and descriptions are public here); their links work only for the owner.
+A public catalog of the owner's GitHub repositories in one table (active first, then finished; the most recent first within each), with category, visibility, version, language, years and status. Private repositories are listed on purpose (their names and descriptions are public here); their links work only for the owner.
 
 - `catalog.toml` is edited by hand: repository, category, status (`active` / `finished`, set by the owner) and whether it has a page in `projects/`.
 - `tools/catalog.py` fills the generated blocks of `README.md` and `projects/*.md` from GitHub through the owner's logged-in `gh`; text outside the generated blocks is written by hand. It never stores a token.

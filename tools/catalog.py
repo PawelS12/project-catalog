@@ -225,14 +225,23 @@ def repo_data(snapshot: dict, entry: Entry) -> dict:
         raise CatalogError(f"no GitHub data for '{entry.name}' in {SNAPSHOT_FILE}: run update") from None
 
 
-def table_order(catalog: Catalog) -> list[Entry]:
-    """Active repositories first, then finished ones; within each, by category, then as listed in catalog.toml."""
-    return sorted(catalog.entries, key=lambda entry: (entry.status != "active", catalog.categories.index(entry.category)))
+def table_order(catalog: Catalog, snapshot: dict) -> list[Entry]:
+    """Active repositories first, newest created first; then finished ones, most recent last commit first."""
+    def day(date: str) -> int:
+        return dt.date.fromisoformat(date).toordinal() if date else 0
+
+    def key(entry: Entry) -> tuple:
+        repo = repo_data(snapshot, entry)
+        created = repo.get("created", "")
+        end = created if entry.status == "active" else repo.get("last_commit") or created
+        return entry.status != "active", -day(end), -day(created)
+
+    return sorted(catalog.entries, key=key)
 
 
 def render_readme_block(catalog: Catalog, snapshot: dict) -> str:
     lines: list[str] = []
-    for entry in table_order(catalog):
+    for entry in table_order(catalog, snapshot):
         if not lines:
             lines = ["| Repository | Category | Description | Version | Language | Years | Visibility | Status |",
                      "|---|---|---|---|---|---|---|---|"]
