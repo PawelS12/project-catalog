@@ -16,9 +16,14 @@
       "visibility": "private"
     },
     "cpp-parallel-computing": {
-      "description": "This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks.",
+      "description": "Engineering thesis: parallel and concurrent programming in modern C++ — threads, semaphores, execution policies, OpenMP and Boost.Asio on classic problems.",
       "language": "C++",
-      "release": null,
+      "release": {
+        "date": "2026-12-22",
+        "stats": "_2 pull requests · 2 commits · 1 day (2026-12-22)_",
+        "url": "https://github.com/PawelS12/cpp-parallel-computing/releases/tag/v1.0.0",
+        "version": "1.0.0"
+      },
       "url": "https://github.com/PawelS12/cpp-parallel-computing",
       "visibility": "public"
     },
