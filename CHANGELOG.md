@@ -6,6 +6,18 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+_2 pull requests · 2 commits · 1 day (2026-12-22)_
+
+### Fixes (fix)
+
+- `catalog.py update` stops when a listed repository was renamed on GitHub and says which name to put in `catalog.toml`; before, GitHub's redirect from the old name hid the rename. `render` warns and `check` fails about a page in `projects/` that belongs to no repository with `page = true`, such as the page left behind by a rename. ([#7](https://github.com/PawelS12/project-catalog/pull/7), [b28bf4a](https://github.com/PawelS12/project-catalog/commit/b28bf4a0f3eceadc63722e49df4eb1d96926c4f9))
+
+### Documentation (docs)
+
+- update dev-workflow to v1.1.0 ([#6](https://github.com/PawelS12/project-catalog/pull/6), [3720cf4](https://github.com/PawelS12/project-catalog/commit/3720cf4ce5c476caa6f2b3d6e6721f919cce502e))
+
 ## [0.1.0] - 2026-12-21
 
 _4 pull requests · 5 commits · 1 day (2026-12-21)_
