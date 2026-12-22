@@ -134,14 +134,14 @@ def load_snapshot(root: Path) -> dict:
 
 
 def gh_api(endpoint: str, paginate: bool = False, jq: str | None = None) -> str | None:
-    """GET a GitHub API endpoint with the logged-in gh; None when GitHub answers 404."""
+    """GET a GitHub API endpoint with the logged-in gh; None when GitHub answers 404 (or 409: an empty repository)."""
     command = ["gh", "api", endpoint, *(["--paginate"] if paginate else []), *(["--jq", jq] if jq else [])]
     try:
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
     except FileNotFoundError:
         raise CatalogError("gh not found: install the GitHub CLI (https://cli.github.com) and run 'gh auth login'")
     if result.returncode != 0:
-        if "HTTP 404" in result.stderr:
+        if "HTTP 404" in result.stderr or "HTTP 409" in result.stderr:
             return None
         raise CatalogError(f"gh api {endpoint}: {result.stderr.strip()}")
     return result.stdout
@@ -173,11 +173,14 @@ def fetch(catalog: Catalog) -> tuple[dict, list[str]]:
             renamed.append(f"'{entry.name}' is now '{repo['name']}'")
             continue
         release = gh_api(f"repos/{catalog.owner}/{entry.name}/releases/latest")
+        last_commit = gh_api(f"repos/{catalog.owner}/{entry.name}/commits?per_page=1", jq=".[0].commit.committer.date")
         repos[entry.name] = {
             "description": repo.get("description") or "",
             "visibility": repo["visibility"],
             "language": repo.get("language") or "",
             "url": repo["html_url"],
+            "created": (repo.get("created_at") or "")[:10],
+            "last_commit": (last_commit or "").strip()[:10],
             "release": release_info(json.loads(release) if release else None),
         }
     problems = []
@@ -206,6 +209,15 @@ def version_cell(release: dict | None) -> str:
     return f"[{release['version']}]({release['url']})" if release else NONE
 
 
+def years_cell(entry: Entry, repo: dict) -> str:
+    """From the year the repository was created to now when it is active, else to the year of its last commit."""
+    start = repo.get("created", "")[:4]
+    if not start:
+        return NONE
+    end = "now" if entry.status == "active" else (repo.get("last_commit", "")[:4] or start)
+    return start if end == start else f"{start}–{end}"
+
+
 def repo_data(snapshot: dict, entry: Entry) -> dict:
     try:
         return snapshot["repos"][entry.name]
@@ -222,14 +234,15 @@ def render_readme_block(catalog: Catalog, snapshot: dict) -> str:
     lines: list[str] = []
     for entry in table_order(catalog):
         if not lines:
-            lines = ["| Repository | Category | Description | Version | Language | Visibility | Status |",
-                     "|---|---|---|---|---|---|---|"]
+            lines = ["| Repository | Category | Description | Version | Language | Years | Visibility | Status |",
+                     "|---|---|---|---|---|---|---|---|"]
         repo = repo_data(snapshot, entry)
         name = f"[{entry.name}]({repo['url']})"
         if entry.page:
             name += f" · [details]({PAGES_DIR}/{entry.name}.md)"
         lines.append(f"| {name} | {cell(entry.category)} | {cell(repo['description'])} | {version_cell(repo['release'])} | "
-                     f"{cell(entry.language or repo['language'])} | {repo['visibility']} | {entry.status} |")
+                     f"{cell(entry.language or repo['language'])} | {years_cell(entry, repo)} | {repo['visibility']} | "
+                     f"{entry.status} |")
     if lines:
         lines.append("")
     if not lines:
@@ -248,6 +261,7 @@ def render_page_block(catalog: Catalog, entry: Entry, repo: dict) -> str:
         ("Category", entry.category),
         ("Status", entry.status),
         ("Language", cell(entry.language or repo["language"])),
+        ("Years", years_cell(entry, repo)),
         ("Version", f"{version_cell(release)} ({release['date']})" if release else "no release yet"),
     ]
     if release and release["stats"]:

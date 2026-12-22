@@ -8,6 +8,7 @@
 | Category | Engineering & research |
 | Status | finished |
 | Language | Python |
+| Years | 2025 |
 | Version | no release yet |
 
 [Back to the catalog](../README.md)
