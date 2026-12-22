@@ -8,6 +8,7 @@
 | Category | Engineering & research |
 | Status | finished |
 | Language | C++ |
+| Years | 2025–2026 |
 | Version | [1.0.0](https://github.com/PawelS12/cpp-parallel-computing/releases/tag/v1.0.0) (2026-12-22) |
 | Latest release | _2 pull requests · 2 commits · 1 day (2026-12-22)_ |
 

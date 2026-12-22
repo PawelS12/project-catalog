@@ -8,6 +8,7 @@
 | Category | Tools |
 | Status | active |
 | Language | Python |
+| Years | 2026–now |
 | Version | [1.2.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.2.0) (2026-12-22) |
 | Latest release | _1 pull request · 1 commit · 1 day (2026-12-22)_ |
 

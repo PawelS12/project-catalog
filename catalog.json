@@ -2,22 +2,28 @@
   "fetched": "2026-12-22",
   "repos": {
     "algorithms-and-data-structures": {
+      "created": "2023-11-09",
       "description": "Programs From My University Course written in C++: linked lists, binary search trees and sorting algorithms.",
       "language": "C++",
+      "last_commit": "2023-12-15",
       "release": null,
       "url": "https://github.com/PawelS12/algorithms-and-data-structures",
       "visibility": "private"
     },
     "computer-science-fundamentals": {
+      "created": "2023-11-09",
       "description": "Programs From My University Course written in C++: number sequences, number systems, sorting, simple cryptography and file input.",
       "language": "C++",
+      "last_commit": "2023-11-09",
       "release": null,
       "url": "https://github.com/PawelS12/computer-science-fundamentals",
       "visibility": "private"
     },
     "cpp-parallel-computing": {
+      "created": "2025-10-14",
       "description": "Engineering thesis: parallel and concurrent programming in modern C++ — threads, semaphores, execution policies, OpenMP and Boost.Asio on classic problems.",
       "language": "C++",
+      "last_commit": "2026-12-22",
       "release": {
         "date": "2026-12-22",
         "stats": "_2 pull requests · 2 commits · 1 day (2026-12-22)_",
@@ -28,15 +34,19 @@
       "visibility": "public"
     },
     "data-analysis-with-R": {
+      "created": "2025-03-04",
       "description": "Programs From My University Course written in R Markdown: R basics, data import, dplyr, ggplot2 and tidymodels regression projects.",
       "language": "",
+      "last_commit": "2025-05-27",
       "release": null,
       "url": "https://github.com/PawelS12/data-analysis-with-R",
       "visibility": "private"
     },
     "dev-workflow": {
+      "created": "2026-11-30",
       "description": "Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions.",
       "language": "Python",
+      "last_commit": "2026-12-22",
       "release": {
         "date": "2026-12-22",
         "stats": "_1 pull request · 1 commit · 1 day (2026-12-22)_",
@@ -47,71 +57,91 @@
       "visibility": "public"
     },
     "diabetic-retinopathy-ai": {
+      "created": "2025-03-24",
       "description": "Diabetic Retinopathy Classification using EfficientNet-B2",
       "language": "Python",
+      "last_commit": "2025-06-12",
       "release": null,
       "url": "https://github.com/PawelS12/diabetic-retinopathy-ai",
       "visibility": "public"
     },
     "embedded-systems-fundamentals": {
+      "created": "2023-11-09",
       "description": "Programs From My University Course written for Arduino (C++): seven lab exercises.",
       "language": "C++",
+      "last_commit": "2023-11-09",
       "release": null,
       "url": "https://github.com/PawelS12/embedded-systems-fundamentals",
       "visibility": "private"
     },
     "finite-element-method": {
+      "created": "2024-10-03",
       "description": "Finite element method in C++ for steady-state heat transfer: reads the grid and parameters from files, builds the FEM matrices and solves for temperatures.",
       "language": "C++",
+      "last_commit": "2025-03-05",
       "release": null,
       "url": "https://github.com/PawelS12/finite-element-method",
       "visibility": "private"
     },
     "library-manager": {
+      "created": "2024-07-06",
       "description": "Library management in C++ with SQLite: add, borrow, return and search books, with sorting and statistics exported to CSV.",
       "language": "C++",
+      "last_commit": "2024-11-23",
       "release": null,
       "url": "https://github.com/PawelS12/library-manager",
       "visibility": "private"
     },
     "media-masters-website": {
+      "created": "2025-01-13",
       "description": "University project: a responsive website for Media Masters, a social media marketing agency, presenting its services and achievements.",
       "language": "TypeScript",
+      "last_commit": "2025-04-09",
       "release": null,
       "url": "https://github.com/PawelS12/media-masters-website",
       "visibility": "private"
     },
     "object-oriented-programming": {
+      "created": "2023-11-10",
       "description": "Programs From My University Course written in C++: lab exercises in object-oriented programming.",
       "language": "C++",
+      "last_commit": "2024-02-19",
       "release": null,
       "url": "https://github.com/PawelS12/object-oriented-programming",
       "visibility": "private"
     },
     "parallel-programming": {
+      "created": "2024-10-20",
       "description": "Programs From My University Course written in C (pthreads, OpenMP, MPI) and Java.",
       "language": "C",
+      "last_commit": "2025-01-12",
       "release": null,
       "url": "https://github.com/PawelS12/parallel-programming",
       "visibility": "private"
     },
     "shelter-manager": {
+      "created": "2024-10-15",
       "description": "Animal shelter manager in Java: a JavaFX GUI and a Spring Boot REST API over the same data on shelters, animals and ratings.",
       "language": "Java",
+      "last_commit": "2025-04-06",
       "release": null,
       "url": "https://github.com/PawelS12/shelter-manager",
       "visibility": "private"
     },
     "smart-home-simulator": {
+      "created": "2025-06-01",
       "description": "Smart home simulation in C++: rooms with sensors and actuators (heating, lights, locks, windows, alarms) that react to a changing environment.",
       "language": "C++",
+      "last_commit": "2025-10-09",
       "release": null,
       "url": "https://github.com/PawelS12/smart-home-simulator",
       "visibility": "private"
     },
     "software-engineering": {
+      "created": "2023-11-30",
       "description": "Programs From My University Course written in C++: design patterns, a radiator control program, sequence diagrams and Git exercises.",
       "language": "C++",
+      "last_commit": "2024-01-03",
       "release": null,
       "url": "https://github.com/PawelS12/software-engineering",
       "visibility": "private"

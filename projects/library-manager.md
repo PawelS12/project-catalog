@@ -8,6 +8,7 @@
 | Category | Projects |
 | Status | finished |
 | Language | C++ |
+| Years | 2024 |
 | Version | no release yet |
 
 [Back to the catalog](../README.md)

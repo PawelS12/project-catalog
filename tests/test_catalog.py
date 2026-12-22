@@ -62,18 +62,22 @@ class FakeGitHub:
         if endpoint.startswith("user/repos"):
             return "\n".join(self.owned) + "\n"
         answer = self.answers.get(endpoint)
-        return None if answer is None else json.dumps(answer)
+        if answer is None or isinstance(answer, str):  # a string is the output of a --jq filter
+            return answer
+        return json.dumps(answer)
 
 
 def github(owned=("tool", "app", "project-catalog")) -> FakeGitHub:
     return FakeGitHub({
         "repos/someone/tool": {"name": "tool", "description": "Shared | tooling", "visibility": "public", "language": "Python",
-                               "html_url": "https://github.com/someone/tool"},
+                               "html_url": "https://github.com/someone/tool", "created_at": "2025-11-30T10:00:00Z"},
+        "repos/someone/tool/commits?per_page=1": "2026-12-22T17:00:00Z\n",
         "repos/someone/tool/releases/latest": {"tag_name": "v1.2.0", "published_at": "2026-12-20T17:49:45Z",
                                                "html_url": "https://github.com/someone/tool/releases/tag/v1.2.0",
                                                "body": RELEASE_BODY},
         "repos/someone/app": {"name": "app", "description": None, "visibility": "private", "language": None,
-                              "html_url": "https://github.com/someone/app"},
+                              "html_url": "https://github.com/someone/app", "created_at": "2024-10-03T08:00:00Z"},
+        "repos/someone/app/commits?per_page=1": "2025-03-05T12:00:00Z\n",
     }, list(owned))
 
 
@@ -142,7 +146,8 @@ class RenderTest(unittest.TestCase):
             "stats": "_3 pull requests · 7 commits · 2 days (2026-12-19 → 2026-12-20)_"})
         self.assertEqual(self.snapshot["repos"]["app"], {
             "description": "", "visibility": "private", "language": "", "url": "https://github.com/someone/app",
-            "release": None})
+            "created": "2024-10-03", "last_commit": "2025-03-05", "release": None})
+        self.assertEqual((tool["created"], tool["last_commit"]), ("2025-11-30", "2026-12-22"))
 
     def test_fetch_reports_unlisted_and_missing(self):
         with mock.patch.object(catalog, "gh_api", github(owned=("tool", "app", "new-repo", "project-catalog"))):
@@ -165,12 +170,23 @@ class RenderTest(unittest.TestCase):
 
     def test_readme_block(self):
         self.assertEqual(catalog.render_readme_block(self.catalog, self.snapshot), textwrap.dedent("""\
-            | Repository | Category | Description | Version | Language | Visibility | Status |
-            |---|---|---|---|---|---|---|
-            | [tool](https://github.com/someone/tool) · [details](projects/tool.md) | Tools | Shared \\| tooling | [1.2.0](https://github.com/someone/tool/releases/tag/v1.2.0) | Python | public | active |
-            | [app](https://github.com/someone/app) | Projects | — | — | R | private | finished |
+            | Repository | Category | Description | Version | Language | Years | Visibility | Status |
+            |---|---|---|---|---|---|---|---|
+            | [tool](https://github.com/someone/tool) · [details](projects/tool.md) | Tools | Shared \\| tooling | [1.2.0](https://github.com/someone/tool/releases/tag/v1.2.0) | Python | 2025–now | public | active |
+            | [app](https://github.com/someone/app) | Projects | — | — | R | 2024–2025 | private | finished |
 
             _Data from GitHub, 2026-12-21. Private repositories are listed too; their links work only for the owner._"""))
+
+    def test_years(self):
+        active = catalog.Entry("x", "Tools", "active", False)
+        finished = catalog.Entry("x", "Tools", "finished", False)
+        for entry, repo, expected in (
+                (active, {"created": "2026-11-30", "last_commit": "2026-12-22"}, "2026–now"),
+                (finished, {"created": "2023-11-09", "last_commit": "2024-02-19"}, "2023–2024"),
+                (finished, {"created": "2023-11-09", "last_commit": "2023-11-09"}, "2023"),
+                (finished, {"created": "2023-11-09", "last_commit": ""}, "2023"),  # empty repository
+                (finished, {}, "—")):  # snapshot from before the column
+            self.assertEqual(catalog.years_cell(entry, repo), expected)
 
     def test_table_order(self):
         entries = [catalog.Entry(name, category, status, False) for name, category, status in (
@@ -187,6 +203,7 @@ class RenderTest(unittest.TestCase):
                                          "| Repository | [someone/tool](https://github.com/someone/tool) (public) |\n"))
         self.assertIn("| Version | [1.2.0](https://github.com/someone/tool/releases/tag/v1.2.0) (2026-12-20) |", block)
         self.assertIn("| Latest release | _3 pull requests · 7 commits · 2 days (2026-12-19 → 2026-12-20)_ |", block)
+        self.assertIn("| Years | 2025–now |", block)
         app = catalog.Entry("app", "Projects", "finished", True)
         self.assertIn("| Version | no release yet |", catalog.render_page_block(self.catalog, app,
                                                                               self.snapshot["repos"]["app"]))
