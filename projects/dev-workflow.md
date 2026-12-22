@@ -8,8 +8,8 @@
 | Category | Tools |
 | Status | active |
 | Language | Python |
-| Version | [1.1.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.1.0) (2026-12-22) |
-| Latest release | _3 pull requests · 3 commits · 3 days (2026-12-20 → 2026-12-22)_ |
+| Version | [1.2.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.2.0) (2026-12-22) |
+| Latest release | _1 pull request · 1 commit · 1 day (2026-12-22)_ |
 
 [Back to the catalog](../README.md)
 <!-- catalog:end -->

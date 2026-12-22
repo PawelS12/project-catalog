@@ -9,7 +9,7 @@ Catalog of my GitHub repositories, grouped by category, with their current versi
 
 | Repository | Description | Version | Language | Visibility | Status |
 |---|---|---|---|---|---|
-| [dev-workflow](https://github.com/PawelS12/dev-workflow) · [details](projects/dev-workflow.md) | Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions. | [1.1.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.1.0) | Python | public | active |
+| [dev-workflow](https://github.com/PawelS12/dev-workflow) · [details](projects/dev-workflow.md) | Shared release tooling for my projects: Git workflow conventions, changelog by pull request, SemVer tags and reusable GitHub Actions. | [1.2.0](https://github.com/PawelS12/dev-workflow/releases/tag/v1.2.0) | Python | public | active |
 
 ## Projects
 
@@ -23,7 +23,7 @@ Catalog of my GitHub repositories, grouped by category, with their current versi
 
 | Repository | Description | Version | Language | Visibility | Status |
 |---|---|---|---|---|---|
-| [cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) · [details](projects/cpp-parallel-computing.md) | This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks. | — | C++ | private | finished |
+| [cpp-parallel-computing](https://github.com/PawelS12/cpp-parallel-computing) · [details](projects/cpp-parallel-computing.md) | This repository presents practical examples of parallel and concurrent programming for my engineering thesis, using C++17 and C++20. It includes standard synchronization mechanisms, parallel execution models, and selected external libraries applied to classic concurrency problems and computational tasks. | — | C++ | public | finished |
 | [diabetic-retinopathy-ai](https://github.com/PawelS12/diabetic-retinopathy-ai) · [details](projects/diabetic-retinopathy-ai.md) | Diabetic Retinopathy Classification using EfficientNet-B2 | — | Python | public | finished |
 
 ## University projects and coursework
